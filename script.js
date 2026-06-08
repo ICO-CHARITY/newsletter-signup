@@ -41,25 +41,23 @@ forms.addEventListener("submit", function (e) {
     return;
   }
 
-  if (validateEmail(emailValue)) {
-    container.classList.add("hidden");
-    sucessNote.classList.remove("hidden");
-    showError("");
+  container.classList.add("hidden");
+  sucessNote.classList.remove("hidden");
+  showError("");
 
-    // display the email in success note
-    appreciate.innerHTML = "";
-    appreciate.insertAdjacentHTML(
-      "afterbegin",
-      `  
+  // display the email in success note
+  appreciate.innerHTML = "";
+  appreciate.insertAdjacentHTML(
+    "afterbegin",
+    `  
       A confirmation email has been sent to
             <span class="update-info">${emailValue}</span> Please open
             it and click the button inside to confirm your subscription.
           
       `,
-    );
+  );
 
-    return;
-  }
+  return;
 
   forms.reset();
 });
